@@ -1,0 +1,202 @@
+/* ------------------------------------------------------------------
+ * Vican CTA — Frontend Styles
+ * ------------------------------------------------------------------ */
+
+.vican-fab-container {
+    position: fixed;
+    z-index: 9999;
+    font-family: inherit;
+    direction: rtl;
+    /* Intentionally NOT sized/positioned to wrap the (hidden) menu:
+       the menu is positioned absolutely so this box only ever hugs
+       the visible button. This prevents an invisible click-blocking
+       area from covering the page when the menu is closed. */
+}
+
+@media (min-width: 768px) {
+    .vican-fab-container {
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .vican-fab-container {
+        bottom: 65px;
+        right: 10px;
+    }
+}
+
+/* ------------------------------------------------------------------
+ * Main floating button
+ * ------------------------------------------------------------------ */
+
+.vican-fab-button {
+    position: relative;
+    background-color: var(--vican-btn-bg, #F3EDE5);
+    color: #fff;
+    border: none;
+    padding: 9px;
+    font-size: 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    width: 60px;
+    height: 60px;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    animation: vican-heartbeat 1.8s ease-in-out infinite;
+}
+
+.vican-fab-button:hover,
+.vican-fab-button:focus-visible {
+    background-color: var(--vican-btn-hover, #ead9c3);
+}
+
+.vican-fab-button:focus-visible {
+    outline: 2px solid var(--vican-menu-hover-text, #e67700);
+    outline-offset: 3px;
+}
+
+@keyframes vican-heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.08); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* ------------------------------------------------------------------
+ * Backdrop (only relevant, and only interactive, while menu is open)
+ * ------------------------------------------------------------------ */
+
+.vican-fab-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.vican-fab-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+
+/* ------------------------------------------------------------------
+ * Menu — hidden by default with no layout footprint (prevents both
+ * the initial flicker/flash and the invisible-overlay click blocking)
+ * ------------------------------------------------------------------ */
+
+.vican-fab-menu {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 220px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(16px) scale(0.96);
+    transform-origin: bottom right;
+    transition:
+        opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0s linear 0.28s;
+}
+
+.vican-fab-menu.active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition:
+        opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0s linear 0s;
+}
+
+.vican-fab-menu a {
+    position: relative;
+    background: var(--vican-menu-bg, #ffffff);
+    color: var(--vican-menu-text, #333333);
+    text-decoration: none;
+    padding: 12px 15px 12px 12px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    white-space: nowrap;
+    max-width: 300px;
+    border-inline-start: 3px solid var(--vican-item-accent, transparent);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* Staggered, polished entrance for each item once the menu is open */
+.vican-fab-menu.active a {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.vican-fab-menu.active a:nth-child(1) { transition-delay: 0.03s; }
+.vican-fab-menu.active a:nth-child(2) { transition-delay: 0.06s; }
+.vican-fab-menu.active a:nth-child(3) { transition-delay: 0.09s; }
+.vican-fab-menu.active a:nth-child(4) { transition-delay: 0.12s; }
+.vican-fab-menu.active a:nth-child(5) { transition-delay: 0.15s; }
+.vican-fab-menu.active a:nth-child(6) { transition-delay: 0.18s; }
+
+.vican-fab-menu a:hover,
+.vican-fab-menu a:focus-visible {
+    background-color: var(--vican-menu-hover, #f8f8f8);
+    color: var(--vican-menu-hover-text, #e67700);
+    transform: translateX(-2px);
+}
+
+.vican-fab-menu a:focus-visible {
+    outline: 2px solid var(--vican-menu-hover-text, #e67700);
+    outline-offset: 2px;
+}
+
+.vican-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.vican-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vican-fab-button,
+    .vican-fab-menu,
+    .vican-fab-menu a,
+    .vican-fab-backdrop {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
